@@ -1,0 +1,336 @@
+@charset "UTF-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6, p, a {
+    margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+
+body{
+    width: 100%;
+    height: 1080px;
+    /* -ms-overflow-style: none; */
+    position: relative;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* 인트로 */
+.intro {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #353535;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    overflow: hidden;
+}
+.intro_text {
+    display: block;
+    margin: 0 auto 72px;
+    color: #FFF;
+    text-align: center;
+    font-family: "Hahmlet", serif;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+.ending {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000000;
+    text-align: center;
+    color: #fff;
+    font-family: "Hahmlet", serif;
+    font-size: 5rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100vh;
+    opacity: 0;
+    transition: all 5s;
+    pointer-events: none;
+    z-index: 1000;
+    
+}
+
+.Ticket {
+    display: flex;
+    gap: 0;
+    justify-content: flex-start;
+    cursor: pointer
+}
+.ticket_left_svg:hover {
+    border: 3px solid white;
+}
+.ticket_right, .ticket_left {
+    position: relative;
+}
+.ticket_left {
+    position: relative;
+    transform-origin: 266px 281px;
+}
+.ticket-active {
+    top: 460px;
+}
+.text_container_right {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 580px;
+    height: 310px;
+    padding: 1.5rem 2.5rem 1.5rem 3.5rem;
+}
+.text_container_left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 266px;
+    height: 310px;
+    padding: 1.5rem 2.5rem;
+}
+.info_text {
+    display: block;
+    font-family: "Hahmlet", serif;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    color: #4D3605;
+    line-height: 1.8;
+}
+.text_container_right .info_text strong{
+    font-size: 1.25rem;
+}
+.from_container {
+    position: absolute;
+    bottom: 1.5rem;
+}
+.text_container_right h1 {
+    text-align: right;
+    font-family: "Hahmlet", serif;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    color: #4D3605;
+}
+.text_container_left h1 {
+    text-align: center;
+    margin-bottom: 2.3rem;
+    font-family: "Hahmlet", serif;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    color: #4D3605;
+}
+.text_container_left span {
+    margin-left: 1rem;
+    line-height: 2;
+}
+.from_text {
+    display: inline;
+    font-family: "Hahmlet", serif;
+    font-size: 0.8rem;
+    font-style: normal;
+    font-weight: 300;
+    color: #DB9600;
+    margin-right: 22px;
+}
+
+.ticket_click_animation {
+    animation: ticket-left 2s ease-in forwards;
+}
+@keyframes ticket-left {
+    0% {transform: rotate(0deg);}
+    55% {transform: rotate(-75deg); top:0;}
+    60% {transform: rotate(-75deg); top:0;}
+    100% {transform: rotate(-75deg); top:460px;}
+}
+.opacity {
+    animation: opacity 1s linear forwards;
+}
+@keyframes opacity {
+    0% {opacity: 1;}
+    100%{opacity: 0;}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 커튼 메인 */
+.curtain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1920px;
+    height: 1080px;
+    cursor: pointer;
+    z-index: 95;
+}
+.curtain-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: 1920px; 
+    height: 1080px
+}
+.curtain_left{
+    transform-origin: left;
+    transition: all 1s ease-in-out;
+}
+.curtain_right {
+    transform-origin: right;
+    transition: all 1s ease-in-out;
+
+}
+.curtain_top {
+    position: absolute;
+    top: 0;
+}
+@keyframes opacity_on {
+    0% {opacity: 0;}
+    100%{opacity: 1;}
+}
+.make {
+    animation: opacity_on 3s linear forwards;
+}
+
+.dark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,.6);
+    z-index: 90;
+}
+#vignetteCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 94;
+}
+.content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 80;
+
+}
+.props {
+    position: relative;
+}
+.mike {
+    position: absolute;
+    top: 622px;
+    left: 669px;
+    cursor: pointer;
+    z-index: 96;
+    transition: all 1s;
+}
+.table {
+    display: none;
+    position: absolute;
+    top: 352px;
+    left: 309px;
+    cursor: pointer;
+    opacity: 0;
+    z-index: 93;
+    transition: all 1s;
+}
+.gift {
+    display: none;
+    position: absolute;
+    top: 714px;
+    left: 1166px;
+    cursor: pointer;
+    opacity: 0;
+    z-index: 95;
+    transition: all 1s;
+}
+.task {
+    display: none;
+    position: absolute;
+    top: 337px;
+    left: 1690px;
+    cursor: pointer;
+    opacity: 0;
+    z-index: 93;
+    transition: all 1s;
+}
+.sieun_1 {
+    display: none;
+    position: absolute;
+    top: 488px;
+    left: 703px;
+    z-index: 95;
+}
+.sieun_2 {
+    display: none;
+    position: absolute;
+    top: 287px;
+    left: 162px;
+    z-index: 95;
+}
+.sieun_3 {
+    display: none;
+    position: absolute;
+    top: 237px;
+    left: 1502px;
+    z-index: 95;
+}
+.sieun_4 {
+    display: none;
+    position: absolute;
+    top: 395px;
+    left: 1187px;
+    z-index: 96;
+}
+
+.narration_box {
+    position: absolute;
+    top: 985px;
+    left: 200px;
+    margin: 0 auto;
+    width: 1520px;
+    text-align: center;
+    font-family: "Hahmlet", serif;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 400;
+    color: #fff;
+    /* border: 1px solid red; */
+    z-index: 91;
+}
