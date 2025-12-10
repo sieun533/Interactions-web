@@ -405,8 +405,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     vignetteCanvas = document.getElementById('vignetteCanvas');
     vtx = vignetteCanvas.getContext('2d');
-    vignetteCanvas.width = window.innerWidth;  // 뷰포트 너비 사용
-    vignetteCanvas.height = window.innerHeight;
+    vignetteCanvas.width = 1920; 
+    vignetteCanvas.height = 1080;
     // 현재 날짜 로드
     updateCurrentDateTime();
     
